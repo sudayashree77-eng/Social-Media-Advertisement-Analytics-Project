@@ -1,0 +1,10 @@
+Requirement ID,Business Requirement,Description,Priority,Expected Outcome
+BR-01,Safe CSV Ingestion,Load raw CSV with explicit string typing for user_id and inspect shape/head/tail/dtypes.,High,Zero scientific-notation ID corruption across 302 hex IDs.
+BR-02,Dataset Understanding & Audit,Compute descriptive stats unique counts category distributions age-group checks and interest inspection.,High,Verified baseline understanding before cleaning.
+BR-03,Missing & Duplicate Handling,Detect missing cells full-row duplicates collided user_ids and invalid ages.,High,Clean audit trail resolving 50 user_id collisions without losing valid profiles.
+BR-04,Text Standardization,Trim whitespace and standardize gender country location and interest strings reliably.,High,Consistent categorical values across all 10000 records.
+BR-05,Feature & Interest Transformation,Validate age groups preserve user_id split interests into columns/one-hot flags flag minors and assign segments.,High,35-column cleaned dataset exported to backend/output/cleaned_social_media_advertisement.csv.
+BR-06,Exploratory Data Analysis,Perform all 11 required analyses with verified calculations and marketing interpretations.,High,Actionable demographic geographic interest and segment findings.
+BR-07,Interactive Frontend Dashboard,Build HTML/CSS/JS/Chart.js dashboard with 6 KPIs 7 charts 5 filters search reset and export.,High,Self-service marketing exploration powered by cleaned backend data.
+BR-08,Technical Documentation,Deliver function connectivity DFD (Level 0/1) and technical architecture documents.,Medium,Complete maintainability and system clarity.
+BR-09,Visual Reporting & Insights,Produce reporting/data_analysis_report.md business_insights.md and documented visualizations without claiming unavailable ROI/click metrics.,Medium,Executive-ready marketing insights and limitations disclosure.

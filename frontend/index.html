@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Advertisement Analytics Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="dashboard-wrapper">
+    <!-- A. Dashboard Header -->
+    <header class="header" id="top">
+      <div class="header-left">
+        <div class="logo-mark" aria-hidden="true">SM</div>
+        <div>
+          <h1 class="project-title">Social Media Advertisement Analytics</h1>
+          <p class="dataset-info" id="datasetInfoText">
+            Dataset: cleaned_social_media_advertisement.csv &bull; Loading records...
+          </p>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Dashboard Navigation">
+        <a href="#kpis" class="nav-link">KPIs</a>
+        <a href="#demographics-charts" class="nav-link">Demographics</a>
+        <a href="#interests-charts" class="nav-link">Interests</a>
+        <a href="#geography-section" class="nav-link">Geography &amp; Segments</a>
+        <a href="#records-section" class="nav-link">Explorer</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="downloadReportBtn" class="btn btn-secondary" type="button">Download Report (JSON)</button>
+        <button id="downloadCsvBtn" class="btn btn-primary" type="button">Export Filtered CSV</button>
+      </div>
+    </header>
+
+    <!-- D. Dashboard Filters & Search -->
+    <section class="filter-panel" aria-label="Dashboard Filters">
+      <div class="filter-grid">
+        <div class="filter-item">
+          <label for="filterGender">Gender</label>
+          <select id="filterGender">
+            <option value="all">All Genders</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filterAgeGroup">Age Group</label>
+          <select id="filterAgeGroup">
+            <option value="all">All Age Groups</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filterCountry">Country</label>
+          <select id="filterCountry">
+            <option value="all">All Countries</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="filterLocation">Location</label>
+          <input
+            id="filterLocation"
+            type="text"
+            list="locationOptions"
+            placeholder="All locations (type to filter)..."
+            autocomplete="off"
+          />
+          <datalist id="locationOptions"></datalist>
+        </div>
+        <div class="filter-item">
+          <label for="filterInterest">Interest</label>
+          <select id="filterInterest">
+            <option value="all">All Interests</option>
+          </select>
+        </div>
+        <div class="filter-item filter-search">
+          <label for="searchInput">Search Audience</label>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search user ID, city, interest, segment..."
+          />
+        </div>
+      </div>
+      <div class="filter-footer">
+        <span class="active-filter-summary" id="activeFilterSummary">Showing full cleaned dataset</span>
+        <button id="resetFiltersBtn" class="btn btn-ghost" type="button">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- B. KPI Cards (6 Core KPIs) -->
+    <section class="kpi-grid" id="kpis" aria-label="Key Performance Indicators">
+      <article class="kpi-card">
+        <span class="kpi-label">Total Users</span>
+        <strong class="kpi-value" id="kpiTotalUsers">--</strong>
+        <span class="kpi-meta" id="kpiTotalShare">100% of filtered view</span>
+      </article>
+      <article class="kpi-card kpi-blue">
+        <span class="kpi-label">Male Users</span>
+        <strong class="kpi-value" id="kpiMaleUsers">--</strong>
+        <span class="kpi-meta" id="kpiMaleShare">--% share</span>
+      </article>
+      <article class="kpi-card kpi-pink">
+        <span class="kpi-label">Female Users</span>
+        <strong class="kpi-value" id="kpiFemaleUsers">--</strong>
+        <span class="kpi-meta" id="kpiFemaleShare">--% share</span>
+      </article>
+      <article class="kpi-card kpi-emerald">
+        <span class="kpi-label">Average Age</span>
+        <strong class="kpi-value" id="kpiAvgAge">--</strong>
+        <span class="kpi-meta">Years (range 16–65)</span>
+      </article>
+      <article class="kpi-card kpi-amber">
+        <span class="kpi-label">Countries</span>
+        <strong class="kpi-value" id="kpiCountries">--</strong>
+        <span class="kpi-meta">Active geographic markets</span>
+      </article>
+      <article class="kpi-card kpi-purple">
+        <span class="kpi-label">Unique Interests</span>
+        <strong class="kpi-value" id="kpiInterests">--</strong>
+        <span class="kpi-meta">Distinct interest categories</span>
+      </article>
+    </section>
+
+    <!-- C. Charts Section 1: Demographics -->
+    <section class="charts-grid-2" id="demographics-charts">
+      <article class="card">
+        <div class="card-header">
+          <h2>Gender Distribution</h2>
+          <span class="chart-tag">Pie Chart</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="genderPieChart"></canvas>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>Age-Group Distribution</h2>
+          <span class="chart-tag">Bar Chart</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="ageGroupBarChart"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Gender vs. Age Group Composition</h2>
+        <span class="chart-tag">Stacked Bar Chart</span>
+      </div>
+      <div class="chart-box">
+        <canvas id="genderAgeStackedChart"></canvas>
+      </div>
+    </section>
+
+    <!-- C. Charts Section 2: Customer Interests -->
+    <section class="charts-grid-2" id="interests-charts">
+      <article class="card">
+        <div class="card-header">
+          <h2>Top Customer Interests</h2>
+          <span class="chart-tag">Horizontal Bar Chart</span>
+        </div>
+        <div class="chart-box chart-box-tall">
+          <canvas id="interestsHorizontalBarChart"></canvas>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>Customer Interest Distribution</h2>
+          <span class="chart-tag">Doughnut Chart</span>
+        </div>
+        <div class="chart-box chart-box-tall">
+          <canvas id="interestsDoughnutChart"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <!-- C. Charts Section 3: Geography & Customer Segments -->
+    <section class="charts-grid-2" id="geography-section">
+      <article class="card">
+        <div class="card-header">
+          <h2>Country-Wise User Distribution</h2>
+          <span class="chart-tag">Bar Chart</span>
+        </div>
+        <div class="chart-box chart-box-tall">
+          <canvas id="countryBarChart"></canvas>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>Geographic Distribution Map</h2>
+          <span class="chart-tag">Interactive Geo Map (Click Country to Filter)</span>
+        </div>
+        <div class="geo-map-wrap" id="geoMapContainer"></div>
+      </article>
+    </section>
+
+    <!-- Customer Segments Summary -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Customer Segments Breakdown</h2>
+        <span class="chart-tag">Derived Audience Personas</span>
+      </div>
+      <div class="segments-grid" id="segmentsGrid"></div>
+    </section>
+
+    <!-- Audience Search & Records Preview -->
+    <section class="card" id="records-section">
+      <div class="card-header">
+        <h2>Audience Records Explorer</h2>
+        <span class="chart-tag" id="recordsCountTag">Showing top 30 matching records</span>
+      </div>
+      <div class="table-scroll">
+        <table class="records-table" id="recordsTable">
+          <thead>
+            <tr>
+              <th>Record ID</th>
+              <th>User ID</th>
+              <th>Gender</th>
+              <th>Age</th>
+              <th>Age Group</th>
+              <th>Country</th>
+              <th>Location</th>
+              <th>Interests</th>
+              <th>Customer Segment</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="geo-tooltip" id="geoTooltip" role="tooltip" hidden></div>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

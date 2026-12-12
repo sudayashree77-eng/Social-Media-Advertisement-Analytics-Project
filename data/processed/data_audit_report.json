@@ -1,0 +1,126 @@
+{
+  "dataset_path": "C:\\Data analytics\\dataset\\Users\\users.csv",
+  "shape": {
+    "rows": 10000,
+    "columns": 7
+  },
+  "columns": [
+    "user_id",
+    "user_gender",
+    "user_age",
+    "age_group",
+    "country",
+    "location",
+    "interests"
+  ],
+  "schema_matches_expected": true,
+  "data_quality": {
+    "missing_or_empty_by_column": {
+      "user_id": 0,
+      "user_gender": 0,
+      "user_age": 0,
+      "age_group": 0,
+      "country": 0,
+      "location": 0,
+      "interests": 0
+    },
+    "total_missing_cells": 0,
+    "leading_trailing_whitespace_by_column": {
+      "user_id": 0,
+      "user_gender": 0,
+      "user_age": 0,
+      "age_group": 0,
+      "country": 0,
+      "location": 0,
+      "interests": 0
+    },
+    "full_row_duplicates": 0,
+    "unique_user_ids": 9950,
+    "duplicate_user_id_values": 50,
+    "duplicate_user_id_extra_rows": 50,
+    "duplicate_id_same_country_count": 7,
+    "duplicate_id_same_gender_count": 20,
+    "scientific_notation_risk_ids": 302,
+    "sample_sci_notation_ids": [
+      "141e5",
+      "9e830",
+      "0e025",
+      "5e657",
+      "3e340"
+    ],
+    "non_numeric_ages": 0,
+    "age_vs_age_group_mismatches": 0,
+    "under_18_minor_count": 889,
+    "under_18_minor_pct": 8.89
+  },
+  "age_statistics": {
+    "min": 16,
+    "max": 65,
+    "mean": 27.65,
+    "median": 26.0,
+    "std": 8.31,
+    "q25": 21.0,
+    "q75": 32.0
+  },
+  "distributions": {
+    "user_gender": {
+      "Male": 5536,
+      "Female": 3443,
+      "Other": 1021
+    },
+    "age_group": {
+      "16-17": 889,
+      "18-24": 3116,
+      "25-34": 4137,
+      "35-44": 1456,
+      "45-54": 319,
+      "55-65": 83
+    },
+    "country": {
+      "United States": 3019,
+      "United Kingdom": 1510,
+      "Canada": 1000,
+      "India": 946,
+      "Germany": 823,
+      "Australia": 716,
+      "Brazil": 607,
+      "Mexico": 512,
+      "Japan": 490,
+      "France": 377
+    },
+    "unique_locations": 7706,
+    "top_10_locations": {
+      "West Michael": 15,
+      "North Michael": 13,
+      "Lake David": 11,
+      "Port Michael": 11,
+      "North John": 11,
+      "New Michael": 11,
+      "Port John": 10,
+      "New David": 10,
+      "North Christopher": 8,
+      "Michaelhaven": 8
+    },
+    "unique_interests": 13,
+    "interests_per_user": {
+      "1": 3365,
+      "2": 3336,
+      "3": 3299
+    },
+    "interest_frequencies": {
+      "fitness": 1579,
+      "technology": 1566,
+      "lifestyle": 1561,
+      "gaming": 1552,
+      "art": 1546,
+      "travel": 1543,
+      "fashion": 1536,
+      "health": 1529,
+      "sports": 1523,
+      "food": 1511,
+      "news": 1509,
+      "photography": 1492,
+      "finance": 1487
+    }
+  }
+}

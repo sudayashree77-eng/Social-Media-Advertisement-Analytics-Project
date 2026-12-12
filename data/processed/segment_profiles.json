@@ -1,0 +1,442 @@
+{
+  "selected_k": 7,
+  "evaluation": [
+    {
+      "k": 3,
+      "inertia": 120461.09,
+      "silhouette": 0.1223
+    },
+    {
+      "k": 4,
+      "inertia": 112494.22,
+      "silhouette": 0.1339
+    },
+    {
+      "k": 5,
+      "inertia": 106206.51,
+      "silhouette": 0.1406
+    },
+    {
+      "k": 6,
+      "inertia": 100084.13,
+      "silhouette": 0.148
+    },
+    {
+      "k": 7,
+      "inertia": 94613.45,
+      "silhouette": 0.1556
+    },
+    {
+      "k": 8,
+      "inertia": 90302.49,
+      "silhouette": 0.1489
+    },
+    {
+      "k": 9,
+      "inertia": 86843.81,
+      "silhouette": 0.1444
+    }
+  ],
+  "pca_variance_explained_pct": 15.72,
+  "segments": [
+    {
+      "segment_id": 4,
+      "segment_name": "Millennial Fitness & Lifestyle Enthusiasts",
+      "size": 3162,
+      "share_pct": 31.62,
+      "mean_age": 27.68,
+      "median_age": 26.0,
+      "dominant_age_group": "25-34",
+      "minor_pct": 9.8,
+      "avg_interest_count": 1.55,
+      "top_interests": [
+        {
+          "interest": "fitness",
+          "adoption_pct": 23.5,
+          "lift": 1.49
+        },
+        {
+          "interest": "lifestyle",
+          "adoption_pct": 22.9,
+          "lift": 1.47
+        },
+        {
+          "interest": "photography",
+          "adoption_pct": 21.7,
+          "lift": 1.45
+        },
+        {
+          "interest": "travel",
+          "adoption_pct": 22.2,
+          "lift": 1.44
+        }
+      ],
+      "gender_counts": {
+        "Male": 1788,
+        "Female": 1057,
+        "Other": 317
+      },
+      "top_countries": [
+        {
+          "country": "United States",
+          "count": 973,
+          "pct": 30.8
+        },
+        {
+          "country": "United Kingdom",
+          "count": 477,
+          "pct": 15.1
+        },
+        {
+          "country": "Canada",
+          "count": 319,
+          "pct": 10.1
+        }
+      ],
+      "summary": "Anchored in the 25-34 cohort (avg age 27.7) with strong affinity for Fitness, Lifestyle, Photography. Predominantly adult audience suitable for full-funnel conversion campaigns.",
+      "playbook": "Lead with short-form fitness + lifestyle creatives; bundle cross-sell offers across fitness, lifestyle, photography."
+    },
+    {
+      "segment_id": 3,
+      "segment_name": "Millennial Sports & Technology Enthusiasts",
+      "size": 1523,
+      "share_pct": 15.23,
+      "mean_age": 27.29,
+      "median_age": 26.0,
+      "dominant_age_group": "25-34",
+      "minor_pct": 8.73,
+      "avg_interest_count": 2.34,
+      "top_interests": [
+        {
+          "interest": "sports",
+          "adoption_pct": 100.0,
+          "lift": 6.57
+        },
+        {
+          "interest": "technology",
+          "adoption_pct": 13.0,
+          "lift": 0.83
+        },
+        {
+          "interest": "finance",
+          "adoption_pct": 11.6,
+          "lift": 0.78
+        },
+        {
+          "interest": "food",
+          "adoption_pct": 11.5,
+          "lift": 0.76
+        }
+      ],
+      "gender_counts": {
+        "Male": 851,
+        "Female": 513,
+        "Other": 159
+      },
+      "top_countries": [
+        {
+          "country": "United States",
+          "count": 486,
+          "pct": 31.9
+        },
+        {
+          "country": "United Kingdom",
+          "count": 237,
+          "pct": 15.6
+        },
+        {
+          "country": "Canada",
+          "count": 154,
+          "pct": 10.1
+        }
+      ],
+      "summary": "Anchored in the 25-34 cohort (avg age 27.3) with strong affinity for Sports, Technology, Finance. Predominantly adult audience suitable for full-funnel conversion campaigns.",
+      "playbook": "Lead with short-form sports + technology creatives; bundle cross-sell offers across sports, technology, finance."
+    },
+    {
+      "segment_id": 0,
+      "segment_name": "Millennial News & Health Enthusiasts",
+      "size": 1346,
+      "share_pct": 13.46,
+      "mean_age": 27.72,
+      "median_age": 27.0,
+      "dominant_age_group": "25-34",
+      "minor_pct": 7.65,
+      "avg_interest_count": 2.24,
+      "top_interests": [
+        {
+          "interest": "news",
+          "adoption_pct": 100.0,
+          "lift": 6.63
+        },
+        {
+          "interest": "health",
+          "adoption_pct": 13.4,
+          "lift": 0.88
+        },
+        {
+          "interest": "food",
+          "adoption_pct": 12.2,
+          "lift": 0.81
+        },
+        {
+          "interest": "art",
+          "adoption_pct": 12.0,
+          "lift": 0.77
+        }
+      ],
+      "gender_counts": {
+        "Male": 755,
+        "Female": 446,
+        "Other": 145
+      },
+      "top_countries": [
+        {
+          "country": "United States",
+          "count": 381,
+          "pct": 28.3
+        },
+        {
+          "country": "United Kingdom",
+          "count": 203,
+          "pct": 15.1
+        },
+        {
+          "country": "India",
+          "count": 149,
+          "pct": 11.1
+        }
+      ],
+      "summary": "Anchored in the 25-34 cohort (avg age 27.7) with strong affinity for News, Health, Food. Predominantly adult audience suitable for full-funnel conversion campaigns.",
+      "playbook": "Lead with short-form news + health creatives; bundle cross-sell offers across news, health, food."
+    },
+    {
+      "segment_id": 5,
+      "segment_name": "Millennial Health & Photography Enthusiasts",
+      "size": 1180,
+      "share_pct": 11.8,
+      "mean_age": 28.06,
+      "median_age": 27.0,
+      "dominant_age_group": "25-34",
+      "minor_pct": 7.2,
+      "avg_interest_count": 2.21,
+      "top_interests": [
+        {
+          "interest": "health",
+          "adoption_pct": 100.0,
+          "lift": 6.54
+        },
+        {
+          "interest": "photography",
+          "adoption_pct": 12.5,
+          "lift": 0.83
+        },
+        {
+          "interest": "lifestyle",
+          "adoption_pct": 12.9,
+          "lift": 0.83
+        },
+        {
+          "interest": "food",
+          "adoption_pct": 12.4,
+          "lift": 0.82
+        }
+      ],
+      "gender_counts": {
+        "Male": 651,
+        "Female": 402,
+        "Other": 127
+      },
+      "top_countries": [
+        {
+          "country": "United States",
+          "count": 340,
+          "pct": 28.8
+        },
+        {
+          "country": "United Kingdom",
+          "count": 186,
+          "pct": 15.8
+        },
+        {
+          "country": "Canada",
+          "count": 127,
+          "pct": 10.8
+        }
+      ],
+      "summary": "Anchored in the 25-34 cohort (avg age 28.1) with strong affinity for Health, Photography, Lifestyle. Predominantly adult audience suitable for full-funnel conversion campaigns.",
+      "playbook": "Lead with short-form health + photography creatives; bundle cross-sell offers across health, photography, lifestyle."
+    },
+    {
+      "segment_id": 2,
+      "segment_name": "Millennial Food & Photography Enthusiasts",
+      "size": 1026,
+      "share_pct": 10.26,
+      "mean_age": 28.14,
+      "median_age": 27.0,
+      "dominant_age_group": "25-34",
+      "minor_pct": 8.87,
+      "avg_interest_count": 2.18,
+      "top_interests": [
+        {
+          "interest": "food",
+          "adoption_pct": 100.0,
+          "lift": 6.62
+        },
+        {
+          "interest": "photography",
+          "adoption_pct": 14.2,
+          "lift": 0.95
+        },
+        {
+          "interest": "fashion",
+          "adoption_pct": 14.4,
+          "lift": 0.94
+        },
+        {
+          "interest": "art",
+          "adoption_pct": 14.1,
+          "lift": 0.91
+        }
+      ],
+      "gender_counts": {
+        "Male": 534,
+        "Female": 391,
+        "Other": 101
+      },
+      "top_countries": [
+        {
+          "country": "United States",
+          "count": 302,
+          "pct": 29.4
+        },
+        {
+          "country": "United Kingdom",
+          "count": 159,
+          "pct": 15.5
+        },
+        {
+          "country": "Canada",
+          "count": 103,
+          "pct": 10.0
+        }
+      ],
+      "summary": "Anchored in the 25-34 cohort (avg age 28.1) with strong affinity for Food, Photography, Fashion. Predominantly adult audience suitable for full-funnel conversion campaigns.",
+      "playbook": "Lead with short-form food + photography creatives; bundle cross-sell offers across food, photography, fashion."
+    },
+    {
+      "segment_id": 1,
+      "segment_name": "Millennial Technology & Gaming Enthusiasts",
+      "size": 961,
+      "share_pct": 9.61,
+      "mean_age": 27.07,
+      "median_age": 26.0,
+      "dominant_age_group": "25-34",
+      "minor_pct": 9.78,
+      "avg_interest_count": 2.09,
+      "top_interests": [
+        {
+          "interest": "technology",
+          "adoption_pct": 100.0,
+          "lift": 6.39
+        },
+        {
+          "interest": "gaming",
+          "adoption_pct": 15.5,
+          "lift": 1.0
+        },
+        {
+          "interest": "fashion",
+          "adoption_pct": 14.3,
+          "lift": 0.93
+        },
+        {
+          "interest": "travel",
+          "adoption_pct": 14.2,
+          "lift": 0.92
+        }
+      ],
+      "gender_counts": {
+        "Male": 526,
+        "Female": 343,
+        "Other": 92
+      },
+      "top_countries": [
+        {
+          "country": "United States",
+          "count": 291,
+          "pct": 30.3
+        },
+        {
+          "country": "United Kingdom",
+          "count": 138,
+          "pct": 14.4
+        },
+        {
+          "country": "Canada",
+          "count": 91,
+          "pct": 9.5
+        }
+      ],
+      "summary": "Anchored in the 25-34 cohort (avg age 27.1) with strong affinity for Technology, Gaming, Fashion. Predominantly adult audience suitable for full-funnel conversion campaigns.",
+      "playbook": "Lead with short-form technology + gaming creatives; bundle cross-sell offers across technology, gaming, fashion."
+    },
+    {
+      "segment_id": 6,
+      "segment_name": "Millennial Gaming & Art Enthusiasts",
+      "size": 802,
+      "share_pct": 8.02,
+      "mean_age": 27.57,
+      "median_age": 26.0,
+      "dominant_age_group": "25-34",
+      "minor_pct": 9.1,
+      "avg_interest_count": 1.98,
+      "top_interests": [
+        {
+          "interest": "gaming",
+          "adoption_pct": 100.0,
+          "lift": 6.44
+        },
+        {
+          "interest": "art",
+          "adoption_pct": 15.2,
+          "lift": 0.98
+        },
+        {
+          "interest": "fitness",
+          "adoption_pct": 15.1,
+          "lift": 0.96
+        },
+        {
+          "interest": "travel",
+          "adoption_pct": 14.5,
+          "lift": 0.94
+        }
+      ],
+      "gender_counts": {
+        "Male": 431,
+        "Female": 291,
+        "Other": 80
+      },
+      "top_countries": [
+        {
+          "country": "United States",
+          "count": 246,
+          "pct": 30.7
+        },
+        {
+          "country": "United Kingdom",
+          "count": 110,
+          "pct": 13.7
+        },
+        {
+          "country": "Canada",
+          "count": 82,
+          "pct": 10.2
+        }
+      ],
+      "summary": "Anchored in the 25-34 cohort (avg age 27.6) with strong affinity for Gaming, Art, Fitness. Predominantly adult audience suitable for full-funnel conversion campaigns.",
+      "playbook": "Lead with short-form gaming + art creatives; bundle cross-sell offers across gaming, art, fitness."
+    }
+  ]
+}

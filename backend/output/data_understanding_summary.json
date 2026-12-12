@@ -1,0 +1,167 @@
+{
+  "dataset_path": "C:\\Data analytics\\data\\original_dataset.csv",
+  "rows": 10000,
+  "columns": 7,
+  "descriptive_statistics": {
+    "numeric_age": {
+      "count": 10000,
+      "mean": 27.65,
+      "std": 8.31,
+      "min": 16,
+      "q25": 21.0,
+      "median": 26.0,
+      "q75": 32.0,
+      "max": 65
+    },
+    "categorical": {
+      "user_id": {
+        "count": 10000,
+        "unique": 9950,
+        "top": "7332b",
+        "freq": 2
+      },
+      "user_gender": {
+        "count": 10000,
+        "unique": 3,
+        "top": "Male",
+        "freq": 5536
+      },
+      "age_group": {
+        "count": 10000,
+        "unique": 6,
+        "top": "25-34",
+        "freq": 4137
+      },
+      "country": {
+        "count": 10000,
+        "unique": 10,
+        "top": "United States",
+        "freq": 3019
+      },
+      "location": {
+        "count": 10000,
+        "unique": 7706,
+        "top": "West Michael",
+        "freq": 15
+      },
+      "interests": {
+        "count": 10000,
+        "unique": 1641,
+        "top": "fitness",
+        "freq": 283
+      }
+    }
+  },
+  "unique_values": {
+    "user_id": 9950,
+    "user_gender": 3,
+    "user_age": 50,
+    "age_group": 6,
+    "country": 10,
+    "location": 7706,
+    "interests": 1641
+  },
+  "category_distributions": {
+    "user_gender": {
+      "Male": 5536,
+      "Female": 3443,
+      "Other": 1021
+    },
+    "age_group": {
+      "16-17": 889,
+      "18-24": 3116,
+      "25-34": 4137,
+      "35-44": 1456,
+      "45-54": 319,
+      "55-65": 83
+    },
+    "country": {
+      "United States": 3019,
+      "United Kingdom": 1510,
+      "Canada": 1000,
+      "India": 946,
+      "Germany": 823,
+      "Australia": 716,
+      "Brazil": 607,
+      "Mexico": 512,
+      "Japan": 490,
+      "France": 377
+    }
+  },
+  "age_vs_age_group": {
+    "16-17": {
+      "count": 889,
+      "min_age": 16,
+      "max_age": 17,
+      "mean_age": 16.3
+    },
+    "18-24": {
+      "count": 3116,
+      "min_age": 18,
+      "max_age": 24,
+      "mean_age": 21.2
+    },
+    "25-34": {
+      "count": 4137,
+      "min_age": 25,
+      "max_age": 34,
+      "mean_age": 28.98
+    },
+    "35-44": {
+      "count": 1456,
+      "min_age": 35,
+      "max_age": 44,
+      "mean_age": 38.33
+    },
+    "45-54": {
+      "count": 319,
+      "min_age": 45,
+      "max_age": 54,
+      "mean_age": 47.97
+    },
+    "55-65": {
+      "count": 83,
+      "min_age": 55,
+      "max_age": 65,
+      "mean_age": 59.39
+    }
+  },
+  "interests_inspection": {
+    "unique_interest_count": 13,
+    "unique_interests": [
+      "art",
+      "fashion",
+      "finance",
+      "fitness",
+      "food",
+      "gaming",
+      "health",
+      "lifestyle",
+      "news",
+      "photography",
+      "sports",
+      "technology",
+      "travel"
+    ],
+    "interests_per_user_distribution": {
+      "1": 3365,
+      "2": 3336,
+      "3": 3299
+    },
+    "interest_tag_frequencies": {
+      "fitness": 1579,
+      "technology": 1566,
+      "lifestyle": 1561,
+      "gaming": 1552,
+      "art": 1546,
+      "travel": 1543,
+      "fashion": 1536,
+      "health": 1529,
+      "sports": 1523,
+      "food": 1511,
+      "news": 1509,
+      "photography": 1492,
+      "finance": 1487
+    }
+  }
+}

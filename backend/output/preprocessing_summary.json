@@ -1,0 +1,215 @@
+{
+  "step_1_inspection": {
+    "rows": 10000,
+    "columns": 7,
+    "column_names": [
+      "user_id",
+      "user_gender",
+      "user_age",
+      "age_group",
+      "country",
+      "location",
+      "interests"
+    ],
+    "dtypes": {
+      "user_id": "str",
+      "user_gender": "str",
+      "user_age": "int64",
+      "age_group": "str",
+      "country": "str",
+      "location": "str",
+      "interests": "str"
+    }
+  },
+  "step_2_understanding": {
+    "numeric_age_stats": {
+      "count": 10000,
+      "mean": 27.65,
+      "std": 8.31,
+      "min": 16,
+      "25%": 21.0,
+      "50%": 26.0,
+      "75%": 32.0,
+      "max": 65
+    },
+    "unique_counts": {
+      "user_id": 9950,
+      "user_gender": 3,
+      "user_age": 50,
+      "age_group": 6,
+      "country": 10,
+      "location": 7706,
+      "interests": 1641
+    },
+    "gender_distribution": {
+      "Male": 5536,
+      "Female": 3443,
+      "Other": 1021
+    },
+    "age_group_distribution": {
+      "25-34": 4137,
+      "18-24": 3116,
+      "35-44": 1456,
+      "16-17": 889,
+      "45-54": 319,
+      "55-65": 83
+    },
+    "country_distribution": {
+      "United States": 3019,
+      "United Kingdom": 1510,
+      "Canada": 1000,
+      "India": 946,
+      "Germany": 823,
+      "Australia": 716,
+      "Brazil": 607,
+      "Mexico": 512,
+      "Japan": 490,
+      "France": 377
+    },
+    "age_vs_age_group_ranges": {
+      "16-17": {
+        "count": 889,
+        "min": 16,
+        "max": 17,
+        "mean": 16.3
+      },
+      "18-24": {
+        "count": 3116,
+        "min": 18,
+        "max": 24,
+        "mean": 21.2
+      },
+      "25-34": {
+        "count": 4137,
+        "min": 25,
+        "max": 34,
+        "mean": 28.98
+      },
+      "35-44": {
+        "count": 1456,
+        "min": 35,
+        "max": 44,
+        "mean": 38.33
+      },
+      "45-54": {
+        "count": 319,
+        "min": 45,
+        "max": 54,
+        "mean": 47.97
+      },
+      "55-65": {
+        "count": 83,
+        "min": 55,
+        "max": 65,
+        "mean": 59.39
+      }
+    },
+    "unique_interest_categories": [
+      "art",
+      "fashion",
+      "finance",
+      "fitness",
+      "food",
+      "gaming",
+      "health",
+      "lifestyle",
+      "news",
+      "photography",
+      "sports",
+      "technology",
+      "travel"
+    ],
+    "interest_tag_counts": {
+      "fitness": 1579,
+      "technology": 1566,
+      "lifestyle": 1561,
+      "gaming": 1552,
+      "art": 1546,
+      "travel": 1543,
+      "fashion": 1536,
+      "health": 1529,
+      "sports": 1523,
+      "food": 1511,
+      "news": 1509,
+      "photography": 1492,
+      "finance": 1487
+    }
+  },
+  "step_3_cleaning_audit": {
+    "missing_by_column": {
+      "user_id": 0,
+      "user_gender": 0,
+      "user_age": 0,
+      "age_group": 0,
+      "country": 0,
+      "location": 0,
+      "interests": 0
+    },
+    "total_missing_cells": 0,
+    "full_row_duplicates": 0,
+    "duplicate_user_id_count": 50,
+    "duplicate_user_id_extra_rows": 50,
+    "sample_collision_id_rows": [
+      {
+        "user_id": "7332b",
+        "user_gender": "Female",
+        "user_age": 20,
+        "age_group": "18-24",
+        "country": "France",
+        "location": "East Sierrafort",
+        "interests": "news, lifestyle, travel"
+      },
+      {
+        "user_id": "7332b",
+        "user_gender": "Male",
+        "user_age": 26,
+        "age_group": "25-34",
+        "country": "France",
+        "location": "Lake Michaelview",
+        "interests": "lifestyle, fashion, finance"
+      }
+    ],
+    "invalid_age_records": 0
+  },
+  "step_5_age_group_mismatches_fixed": 0,
+  "step_6_validation": {
+    "raw_shape": {
+      "rows": 10000,
+      "columns": 7
+    },
+    "cleaned_shape": {
+      "rows": 10000,
+      "columns": 35
+    },
+    "remaining_null_cells": 0,
+    "remaining_empty_strings": 0,
+    "unique_record_ids": 10000,
+    "unique_original_user_ids": 9950,
+    "duplicate_user_id_rows_flagged": 100,
+    "sci_notation_risk_ids_protected": 302,
+    "under_18_minors_flagged": 889,
+    "interest_categories": [
+      "art",
+      "fashion",
+      "finance",
+      "fitness",
+      "food",
+      "gaming",
+      "health",
+      "lifestyle",
+      "news",
+      "photography",
+      "sports",
+      "technology",
+      "travel"
+    ],
+    "segment_distribution": {
+      "Creative Lifestyle & Style": 3577,
+      "Digital Tech, Gaming & Finance": 2034,
+      "Active Health & Wellness": 1989,
+      "Global Food, Travel & News": 1511,
+      "Gen-Z Teen Audience (Compliance Gated)": 889
+    },
+    "validation_passed": true
+  }
+}

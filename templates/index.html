@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Advertisement Analytics | Audience &amp; Segmentation Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">SM</div>
+        <div>
+          <h1>Social Media Advertisement Analytics</h1>
+          <p class="subtitle">Audience Demographics, Interest Affinity &amp; K-Means Customer Segmentation (n = 10,000)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="exportCsvBtn" class="btn btn-primary" type="button">Export Filtered CSV</button>
+      </div>
+    </header>
+
+    <!-- Global Filter Bar -->
+    <section class="filter-bar" aria-label="Audience Filters">
+      <div class="filter-group">
+        <label for="filterCountry">Country</label>
+        <select id="filterCountry">
+          <option value="all">All Countries (10)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterGender">Gender</label>
+        <select id="filterGender">
+          <option value="all">All Genders</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterAgeGroup">Age Group</label>
+        <select id="filterAgeGroup">
+          <option value="all">All Age Groups</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterInterest">Interest</label>
+        <select id="filterInterest">
+          <option value="all">All Interests (13)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="filterSegment">Customer Segment</label>
+        <select id="filterSegment">
+          <option value="all">All Segments</option>
+        </select>
+      </div>
+      <div class="filter-toggle">
+        <label class="switch-label" for="filterExcludeMinors">
+          <input type="checkbox" id="filterExcludeMinors" />
+          <span>Exclude Under-18 (Compliance)</span>
+        </label>
+      </div>
+      <div class="filter-actions">
+        <button id="resetFiltersBtn" class="btn btn-ghost" type="button">Reset</button>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" data-tab="overview" type="button">Overview &amp; Demographics</button>
+      <button class="tab-btn" data-tab="geography" type="button">Geography &amp; Markets</button>
+      <button class="tab-btn" data-tab="interests" type="button">Interests &amp; Co-Occurrence</button>
+      <button class="tab-btn" data-tab="segments" type="button">Customer Segments</button>
+      <button class="tab-btn" data-tab="builder" type="button">Audience Builder</button>
+      <button class="tab-btn" data-tab="audit" type="button">Data Audit &amp; EDA Charts</button>
+    </nav>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" aria-label="Key Performance Indicators">
+      <article class="kpi-card">
+        <span class="kpi-label">Addressable Audience</span>
+        <strong class="kpi-value" id="kpiTotalUsers">--</strong>
+        <span class="kpi-sub" id="kpiShareBase">--% of total base</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Average / Median Age</span>
+        <strong class="kpi-value" id="kpiAvgAge">--</strong>
+        <span class="kpi-sub" id="kpiTopAgeGroup">Top cohort: --</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Top Market</span>
+        <strong class="kpi-value" id="kpiTopCountry">--</strong>
+        <span class="kpi-sub" id="kpiUniqueIds">-- unique user IDs</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Leading Interest</span>
+        <strong class="kpi-value" id="kpiTopInterest">--</strong>
+        <span class="kpi-sub" id="kpiAvgInterests">-- avg interests/user</span>
+      </article>
+      <article class="kpi-card kpi-warn">
+        <span class="kpi-label">Under-18 Compliance (16–17)</span>
+        <strong class="kpi-value" id="kpiMinorCount">--</strong>
+        <span class="kpi-sub" id="kpiMinorPct">--% of selection</span>
+      </article>
+    </section>
+
+    <!-- TAB 1: Overview & Demographics -->
+    <main>
+      <section class="tab-panel active" id="tab-overview">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Age Group Distribution by Gender</h2>
+              <span class="badge">Stacked Reach</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="ageGenderChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Gender Composition</h2>
+              <span class="badge">Share %</span>
+            </div>
+            <div class="chart-wrap chart-wrap-sm">
+              <canvas id="genderChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Demographic Cohort Breakdown</h2>
+            <span class="badge">Verified Counts</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="ageGroupTable">
+              <thead>
+                <tr>
+                  <th>Age Group</th>
+                  <th>Male</th>
+                  <th>Female</th>
+                  <th>Other</th>
+                  <th>Total Users</th>
+                  <th>Share (%)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Geography & Markets -->
+      <section class="tab-panel" id="tab-geography">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Audience Reach by Country</h2>
+              <span class="badge">10 Markets</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="countryChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Macro-Region Split</h2>
+              <span class="badge">Regional Tiers</span>
+            </div>
+            <div class="chart-wrap chart-wrap-sm">
+              <canvas id="regionChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Country Market Capacity &amp; Compliance Summary</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="countryTable">
+              <thead>
+                <tr>
+                  <th>Country</th>
+                  <th>Macro Region</th>
+                  <th>Users</th>
+                  <th>Share (%)</th>
+                  <th>Avg Age</th>
+                  <th>Under-18 (%)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Interests & Co-Occurrence -->
+      <section class="tab-panel" id="tab-interests">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Interest Category Penetration</h2>
+              <span class="badge">13 Categories</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="interestChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Interests per User</h2>
+              <span class="badge">Multi-Label Depth</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="interestCountChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Top Co-Occurring Interest Pairings</h2>
+            <span class="badge">Cross-Sell Opportunities</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="cooccurrenceTable">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Interest Pair</th>
+                  <th>Shared Users</th>
+                  <th>Co-Occurrence Rate (%)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Customer Segments -->
+      <section class="tab-panel" id="tab-segments">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Customer Segment Distribution</h2>
+              <span class="badge">K-Means Personas</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="segmentChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Model Selection: Elbow &amp; Silhouette Score</h2>
+              <span class="badge" id="selectedKBadge">K = --</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="modelEvalChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title-row">
+          <h2>Marketing Persona Playbooks</h2>
+          <p>Actionable demographic, interest lift, and creative guidance per cluster</p>
+        </div>
+        <div class="persona-grid" id="personaCards"></div>
+      </section>
+
+      <!-- TAB 5: Interactive Audience Builder -->
+      <section class="tab-panel" id="tab-builder">
+        <div class="grid-builder">
+          <div class="card">
+            <div class="card-header">
+              <h2>Campaign Target Audience Simulator</h2>
+              <span class="badge">Live Sizing</span>
+            </div>
+            <div class="builder-controls">
+              <div class="builder-block">
+                <h3>1. Target Countries (Leave empty for all)</h3>
+                <div class="chip-grid" id="builderCountries"></div>
+              </div>
+              <div class="builder-block">
+                <h3>2. Target Genders</h3>
+                <div class="chip-grid" id="builderGenders"></div>
+              </div>
+              <div class="builder-block">
+                <h3>3. Target Age Groups</h3>
+                <div class="chip-grid" id="builderAgeGroups"></div>
+              </div>
+              <div class="builder-block">
+                <div class="builder-label-row">
+                  <h3>4. Target Interests</h3>
+                  <select id="builderInterestMode" class="mini-select">
+                    <option value="any">Match ANY selected interest</option>
+                    <option value="all">Match ALL selected interests</option>
+                  </select>
+                </div>
+                <div class="chip-grid" id="builderInterests"></div>
+              </div>
+              <div class="builder-footer">
+                <label class="switch-label">
+                  <input type="checkbox" id="builderExcludeMinors" checked />
+                  <span>Exclude Under-18 (Recommended Compliance Default)</span>
+                </label>
+                <div class="builder-btns">
+                  <button id="builderResetBtn" class="btn btn-ghost" type="button">Clear</button>
+                  <button id="builderRunBtn" class="btn btn-primary" type="button">Calculate Reach</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Estimated Campaign Reach &amp; Profile</h2>
+              <span class="badge">Real-Time</span>
+            </div>
+            <div class="sim-result" id="simResult">
+              <div class="sim-hero">
+                <span class="sim-label">Estimated Reachable Users</span>
+                <strong class="sim-number" id="simReachable">--</strong>
+                <span class="sim-sub" id="simShare">--% of database | Avg Age --</span>
+              </div>
+              <div class="sim-rec" id="simRecommendation">
+                Select targeting criteria and click <strong>Calculate Reach</strong>.
+              </div>
+              <div class="sim-lists">
+                <div>
+                  <h4>Dominant Personas</h4>
+                  <ul id="simSegments"></ul>
+                </div>
+                <div>
+                  <h4>Top Co-Occurring Interests</h4>
+                  <ul id="simInterests"></ul>
+                </div>
+                <div>
+                  <h4>Top Markets</h4>
+                  <ul id="simCountries"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: Data Audit & Static Matplotlib/Seaborn EDA Figures -->
+      <section class="tab-panel" id="tab-audit">
+        <div class="card">
+          <div class="card-header">
+            <h2>Verified Data Quality &amp; Integrity Audit</h2>
+            <span class="badge">users.csv</span>
+          </div>
+          <div class="audit-grid" id="auditSummaryGrid"></div>
+        </div>
+
+        <div class="section-title-row">
+          <h2>Matplotlib &amp; Seaborn Statistical Report Figures</h2>
+          <p>Static publication-ready visualizations generated by the Python analytics pipeline</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="figure-card">
+            <img src="/figures/01_age_and_gender_distribution.png" alt="Age and Gender Distribution" loading="lazy" />
+            <figcaption>Age Histogram &amp; Age Group Composition by Gender</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="/figures/02_country_and_region_distribution.png" alt="Country and Macro-Region Distribution" loading="lazy" />
+            <figcaption>Country Reach &amp; Macro-Region Share</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="/figures/03_country_age_heatmap.png" alt="Country by Age Group Heatmap" loading="lazy" />
+            <figcaption>Age Group Share (%) Across Countries</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="/figures/04_interest_popularity_and_count.png" alt="Interest Popularity and Count" loading="lazy" />
+            <figcaption>Interest Category Reach &amp; Interests per User</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="/figures/05_interest_by_age_and_gender_heatmap.png" alt="Interest Adoption by Age and Gender" loading="lazy" />
+            <figcaption>Interest Adoption (%) by Age Group &amp; Gender</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="/figures/06_interest_cooccurrence_heatmap.png" alt="Interest Co-Occurrence Heatmap" loading="lazy" />
+            <figcaption>13×13 Interest Co-Occurrence Matrix</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="/figures/07_segmentation_elbow_silhouette.png" alt="Segmentation Elbow and Silhouette" loading="lazy" />
+            <figcaption>K-Means Elbow Curve &amp; Silhouette Evaluation</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="/figures/08_segmentation_pca_and_profiles.png" alt="Segmentation PCA and Lift Heatmap" loading="lazy" />
+            <figcaption>PCA Cluster Projection &amp; Segment-Interest Lift Matrix</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,778 @@
+{
+  "1_total_users": {
+    "total_records": 10000,
+    "unique_record_ids": 10000,
+    "unique_original_user_ids": 9950,
+    "collided_user_id_rows": 100,
+    "adult_users_18_plus": 9111,
+    "minor_users_16_17": 889
+  },
+  "2_gender_distribution": [
+    {
+      "gender": "Male",
+      "count": 5536,
+      "share_pct": 55.36
+    },
+    {
+      "gender": "Female",
+      "count": 3443,
+      "share_pct": 34.43
+    },
+    {
+      "gender": "Other",
+      "count": 1021,
+      "share_pct": 10.21
+    }
+  ],
+  "3_age_distribution": {
+    "mean": 27.65,
+    "median": 26.0,
+    "std": 8.31,
+    "min": 16,
+    "max": 65,
+    "q25": 21.0,
+    "q75": 32.0,
+    "top_5_ages": {
+      "16": 622,
+      "26": 509,
+      "24": 496,
+      "23": 495,
+      "27": 488
+    }
+  },
+  "4_age_group_distribution": [
+    {
+      "age_group": "16-17",
+      "count": 889,
+      "share_pct": 8.89
+    },
+    {
+      "age_group": "18-24",
+      "count": 3116,
+      "share_pct": 31.16
+    },
+    {
+      "age_group": "25-34",
+      "count": 4137,
+      "share_pct": 41.37
+    },
+    {
+      "age_group": "35-44",
+      "count": 1456,
+      "share_pct": 14.56
+    },
+    {
+      "age_group": "45-54",
+      "count": 319,
+      "share_pct": 3.19
+    },
+    {
+      "age_group": "55-65",
+      "count": 83,
+      "share_pct": 0.83
+    }
+  ],
+  "5_country_distribution": [
+    {
+      "country": "United States",
+      "macro_region": "North America",
+      "count": 3019,
+      "share_pct": 30.19,
+      "avg_age": 27.55,
+      "minor_pct": 9.27
+    },
+    {
+      "country": "United Kingdom",
+      "macro_region": "Europe",
+      "count": 1510,
+      "share_pct": 15.1,
+      "avg_age": 27.54,
+      "minor_pct": 9.27
+    },
+    {
+      "country": "Canada",
+      "macro_region": "North America",
+      "count": 1000,
+      "share_pct": 10.0,
+      "avg_age": 28.0,
+      "minor_pct": 7.8
+    },
+    {
+      "country": "India",
+      "macro_region": "Asia-Pacific",
+      "count": 946,
+      "share_pct": 9.46,
+      "avg_age": 27.68,
+      "minor_pct": 7.19
+    },
+    {
+      "country": "Germany",
+      "macro_region": "Europe",
+      "count": 823,
+      "share_pct": 8.23,
+      "avg_age": 27.97,
+      "minor_pct": 9.36
+    },
+    {
+      "country": "Australia",
+      "macro_region": "Asia-Pacific",
+      "count": 716,
+      "share_pct": 7.16,
+      "avg_age": 28.31,
+      "minor_pct": 7.12
+    },
+    {
+      "country": "Brazil",
+      "macro_region": "Latin America",
+      "count": 607,
+      "share_pct": 6.07,
+      "avg_age": 27.38,
+      "minor_pct": 11.04
+    },
+    {
+      "country": "Mexico",
+      "macro_region": "Latin America",
+      "count": 512,
+      "share_pct": 5.12,
+      "avg_age": 27.32,
+      "minor_pct": 10.35
+    },
+    {
+      "country": "Japan",
+      "macro_region": "Asia-Pacific",
+      "count": 490,
+      "share_pct": 4.9,
+      "avg_age": 27.09,
+      "minor_pct": 8.78
+    },
+    {
+      "country": "France",
+      "macro_region": "Europe",
+      "count": 377,
+      "share_pct": 3.77,
+      "avg_age": 27.51,
+      "minor_pct": 8.49
+    }
+  ],
+  "6_location_distribution": {
+    "unique_locations": 7706,
+    "avg_users_per_location": 1.3,
+    "single_user_locations_count": 6306,
+    "top_10_locations": [
+      {
+        "location": "West Michael",
+        "count": 15
+      },
+      {
+        "location": "North Michael",
+        "count": 13
+      },
+      {
+        "location": "Lake David",
+        "count": 11
+      },
+      {
+        "location": "Port Michael",
+        "count": 11
+      },
+      {
+        "location": "North John",
+        "count": 11
+      },
+      {
+        "location": "New Michael",
+        "count": 11
+      },
+      {
+        "location": "Port John",
+        "count": 10
+      },
+      {
+        "location": "New David",
+        "count": 10
+      },
+      {
+        "location": "North Christopher",
+        "count": 8
+      },
+      {
+        "location": "Michaelhaven",
+        "count": 8
+      }
+    ]
+  },
+  "7_popular_interests": {
+    "ranking": [
+      {
+        "interest": "fitness",
+        "count": 1579,
+        "penetration_pct": 15.79
+      },
+      {
+        "interest": "technology",
+        "count": 1566,
+        "penetration_pct": 15.66
+      },
+      {
+        "interest": "lifestyle",
+        "count": 1561,
+        "penetration_pct": 15.61
+      },
+      {
+        "interest": "gaming",
+        "count": 1552,
+        "penetration_pct": 15.52
+      },
+      {
+        "interest": "art",
+        "count": 1546,
+        "penetration_pct": 15.46
+      },
+      {
+        "interest": "travel",
+        "count": 1543,
+        "penetration_pct": 15.43
+      },
+      {
+        "interest": "fashion",
+        "count": 1536,
+        "penetration_pct": 15.36
+      },
+      {
+        "interest": "health",
+        "count": 1529,
+        "penetration_pct": 15.29
+      },
+      {
+        "interest": "sports",
+        "count": 1523,
+        "penetration_pct": 15.23
+      },
+      {
+        "interest": "food",
+        "count": 1511,
+        "penetration_pct": 15.11
+      },
+      {
+        "interest": "news",
+        "count": 1509,
+        "penetration_pct": 15.09
+      },
+      {
+        "interest": "photography",
+        "count": 1492,
+        "penetration_pct": 14.92
+      },
+      {
+        "interest": "finance",
+        "count": 1487,
+        "penetration_pct": 14.87
+      }
+    ],
+    "interests_per_user": [
+      {
+        "interest_count": 1,
+        "users": 3365,
+        "share_pct": 33.65
+      },
+      {
+        "interest_count": 2,
+        "users": 3336,
+        "share_pct": 33.36
+      },
+      {
+        "interest_count": 3,
+        "users": 3299,
+        "share_pct": 32.99
+      }
+    ],
+    "top_5_pairs": [
+      {
+        "pair": "gaming + technology",
+        "count": 198,
+        "share_pct": 1.98
+      },
+      {
+        "pair": "sports + technology",
+        "count": 198,
+        "share_pct": 1.98
+      },
+      {
+        "pair": "fashion + lifestyle",
+        "count": 188,
+        "share_pct": 1.88
+      },
+      {
+        "pair": "fitness + lifestyle",
+        "count": 188,
+        "share_pct": 1.88
+      },
+      {
+        "pair": "health + news",
+        "count": 188,
+        "share_pct": 1.88
+      }
+    ]
+  },
+  "8_gender_vs_age_group": [
+    {
+      "age_group": "16-17",
+      "Male": 484,
+      "Female": 314,
+      "Other": 91,
+      "total": 889,
+      "male_pct": 54.44,
+      "female_pct": 35.32,
+      "other_pct": 10.24
+    },
+    {
+      "age_group": "18-24",
+      "Male": 1745,
+      "Female": 1072,
+      "Other": 299,
+      "total": 3116,
+      "male_pct": 56.0,
+      "female_pct": 34.4,
+      "other_pct": 9.6
+    },
+    {
+      "age_group": "25-34",
+      "Male": 2284,
+      "Female": 1412,
+      "Other": 441,
+      "total": 4137,
+      "male_pct": 55.21,
+      "female_pct": 34.13,
+      "other_pct": 10.66
+    },
+    {
+      "age_group": "35-44",
+      "Male": 808,
+      "Female": 503,
+      "Other": 145,
+      "total": 1456,
+      "male_pct": 55.49,
+      "female_pct": 34.55,
+      "other_pct": 9.96
+    },
+    {
+      "age_group": "45-54",
+      "Male": 169,
+      "Female": 115,
+      "Other": 35,
+      "total": 319,
+      "male_pct": 52.98,
+      "female_pct": 36.05,
+      "other_pct": 10.97
+    },
+    {
+      "age_group": "55-65",
+      "Male": 46,
+      "Female": 27,
+      "Other": 10,
+      "total": 83,
+      "male_pct": 55.42,
+      "female_pct": 32.53,
+      "other_pct": 12.05
+    }
+  ],
+  "9_country_vs_interests": [
+    {
+      "country": "United States",
+      "users": 3019,
+      "top_3_interests": [
+        {
+          "interest": "fashion",
+          "pct": 16.23
+        },
+        {
+          "interest": "sports",
+          "pct": 16.1
+        },
+        {
+          "interest": "art",
+          "pct": 15.97
+        }
+      ]
+    },
+    {
+      "country": "United Kingdom",
+      "users": 1510,
+      "top_3_interests": [
+        {
+          "interest": "health",
+          "pct": 16.42
+        },
+        {
+          "interest": "lifestyle",
+          "pct": 16.23
+        },
+        {
+          "interest": "art",
+          "pct": 16.03
+        }
+      ]
+    },
+    {
+      "country": "Canada",
+      "users": 1000,
+      "top_3_interests": [
+        {
+          "interest": "health",
+          "pct": 17.2
+        },
+        {
+          "interest": "photography",
+          "pct": 16.4
+        },
+        {
+          "interest": "fashion",
+          "pct": 16.2
+        }
+      ]
+    },
+    {
+      "country": "India",
+      "users": 946,
+      "top_3_interests": [
+        {
+          "interest": "news",
+          "pct": 18.08
+        },
+        {
+          "interest": "travel",
+          "pct": 17.76
+        },
+        {
+          "interest": "health",
+          "pct": 16.28
+        }
+      ]
+    },
+    {
+      "country": "Germany",
+      "users": 823,
+      "top_3_interests": [
+        {
+          "interest": "fitness",
+          "pct": 17.86
+        },
+        {
+          "interest": "food",
+          "pct": 17.38
+        },
+        {
+          "interest": "technology",
+          "pct": 17.25
+        }
+      ]
+    },
+    {
+      "country": "Australia",
+      "users": 716,
+      "top_3_interests": [
+        {
+          "interest": "news",
+          "pct": 18.85
+        },
+        {
+          "interest": "fitness",
+          "pct": 17.6
+        },
+        {
+          "interest": "travel",
+          "pct": 17.46
+        }
+      ]
+    },
+    {
+      "country": "Brazil",
+      "users": 607,
+      "top_3_interests": [
+        {
+          "interest": "technology",
+          "pct": 18.12
+        },
+        {
+          "interest": "fitness",
+          "pct": 16.64
+        },
+        {
+          "interest": "news",
+          "pct": 16.31
+        }
+      ]
+    },
+    {
+      "country": "Mexico",
+      "users": 512,
+      "top_3_interests": [
+        {
+          "interest": "health",
+          "pct": 17.38
+        },
+        {
+          "interest": "lifestyle",
+          "pct": 16.8
+        },
+        {
+          "interest": "art",
+          "pct": 16.6
+        }
+      ]
+    },
+    {
+      "country": "Japan",
+      "users": 490,
+      "top_3_interests": [
+        {
+          "interest": "fashion",
+          "pct": 17.14
+        },
+        {
+          "interest": "sports",
+          "pct": 16.33
+        },
+        {
+          "interest": "health",
+          "pct": 16.33
+        }
+      ]
+    },
+    {
+      "country": "France",
+      "users": 377,
+      "top_3_interests": [
+        {
+          "interest": "fitness",
+          "pct": 17.51
+        },
+        {
+          "interest": "gaming",
+          "pct": 16.71
+        },
+        {
+          "interest": "travel",
+          "pct": 16.45
+        }
+      ]
+    }
+  ],
+  "10_age_group_vs_interests": [
+    {
+      "age_group": "16-17",
+      "users": 889,
+      "top_3_interests": [
+        {
+          "interest": "technology",
+          "pct": 17.55
+        },
+        {
+          "interest": "fitness",
+          "pct": 16.87
+        },
+        {
+          "interest": "travel",
+          "pct": 16.65
+        }
+      ]
+    },
+    {
+      "age_group": "18-24",
+      "users": 3116,
+      "top_3_interests": [
+        {
+          "interest": "lifestyle",
+          "pct": 16.24
+        },
+        {
+          "interest": "sports",
+          "pct": 16.24
+        },
+        {
+          "interest": "fitness",
+          "pct": 16.17
+        }
+      ]
+    },
+    {
+      "age_group": "25-34",
+      "users": 4137,
+      "top_3_interests": [
+        {
+          "interest": "health",
+          "pct": 16.36
+        },
+        {
+          "interest": "technology",
+          "pct": 16.07
+        },
+        {
+          "interest": "lifestyle",
+          "pct": 15.62
+        }
+      ]
+    },
+    {
+      "age_group": "35-44",
+      "users": 1456,
+      "top_3_interests": [
+        {
+          "interest": "food",
+          "pct": 16.96
+        },
+        {
+          "interest": "art",
+          "pct": 16.76
+        },
+        {
+          "interest": "travel",
+          "pct": 16.69
+        }
+      ]
+    },
+    {
+      "age_group": "45-54",
+      "users": 319,
+      "top_3_interests": [
+        {
+          "interest": "fitness",
+          "pct": 18.81
+        },
+        {
+          "interest": "health",
+          "pct": 18.81
+        },
+        {
+          "interest": "travel",
+          "pct": 17.87
+        }
+      ]
+    },
+    {
+      "age_group": "55-65",
+      "users": 83,
+      "top_3_interests": [
+        {
+          "interest": "photography",
+          "pct": 24.1
+        },
+        {
+          "interest": "fitness",
+          "pct": 19.28
+        },
+        {
+          "interest": "travel",
+          "pct": 18.07
+        }
+      ]
+    }
+  ],
+  "11_customer_segments": [
+    {
+      "segment_name": "Creative Lifestyle & Style",
+      "users": 3577,
+      "share_pct": 35.77,
+      "avg_age": 28.79,
+      "top_country": "United States",
+      "top_3_interests": [
+        {
+          "interest": "art",
+          "pct": 39.4
+        },
+        {
+          "interest": "fashion",
+          "pct": 38.9
+        },
+        {
+          "interest": "lifestyle",
+          "pct": 23.8
+        }
+      ]
+    },
+    {
+      "segment_name": "Digital Tech, Gaming & Finance",
+      "users": 2034,
+      "share_pct": 20.34,
+      "avg_age": 28.43,
+      "top_country": "United States",
+      "top_3_interests": [
+        {
+          "interest": "finance",
+          "pct": 50.8
+        },
+        {
+          "interest": "gaming",
+          "pct": 42.4
+        },
+        {
+          "interest": "technology",
+          "pct": 25.4
+        }
+      ]
+    },
+    {
+      "segment_name": "Active Health & Wellness",
+      "users": 1989,
+      "share_pct": 19.89,
+      "avg_age": 28.88,
+      "top_country": "United States",
+      "top_3_interests": [
+        {
+          "interest": "fitness",
+          "pct": 50.4
+        },
+        {
+          "interest": "health",
+          "pct": 39.0
+        },
+        {
+          "interest": "sports",
+          "pct": 26.9
+        }
+      ]
+    },
+    {
+      "segment_name": "Global Food, Travel & News",
+      "users": 1511,
+      "share_pct": 15.11,
+      "avg_age": 28.95,
+      "top_country": "United States",
+      "top_3_interests": [
+        {
+          "interest": "food",
+          "pct": 54.5
+        },
+        {
+          "interest": "news",
+          "pct": 37.5
+        },
+        {
+          "interest": "travel",
+          "pct": 27.9
+        }
+      ]
+    },
+    {
+      "segment_name": "Gen-Z Teen Audience (Compliance Gated)",
+      "users": 889,
+      "share_pct": 8.89,
+      "avg_age": 16.3,
+      "top_country": "United States",
+      "top_3_interests": [
+        {
+          "interest": "technology",
+          "pct": 17.5
+        },
+        {
+          "interest": "fitness",
+          "pct": 16.9
+        },
+        {
+          "interest": "travel",
+          "pct": 16.6
+        }
+      ]
+    }
+  ]
+}

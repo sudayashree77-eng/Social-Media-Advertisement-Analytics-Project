@@ -1,0 +1,291 @@
+{
+  "total_records": 10000,
+  "minor_count": 889,
+  "adult_count": 9111,
+  "age_stats": {
+    "mean": 27.65,
+    "median": 26.0,
+    "std": 8.31,
+    "min": 16,
+    "max": 65
+  },
+  "gender_counts": {
+    "Male": 5536,
+    "Female": 3443,
+    "Other": 1021
+  },
+  "age_group_counts": {
+    "16-17": 889,
+    "18-24": 3116,
+    "25-34": 4137,
+    "35-44": 1456,
+    "45-54": 319,
+    "55-65": 83
+  },
+  "country_counts": {
+    "United States": 3019,
+    "United Kingdom": 1510,
+    "Canada": 1000,
+    "India": 946,
+    "Germany": 823,
+    "Australia": 716,
+    "Brazil": 607,
+    "Mexico": 512,
+    "Japan": 490,
+    "France": 377
+  },
+  "macro_region_counts": {
+    "North America": 4019,
+    "Europe": 2710,
+    "Asia-Pacific": 2152,
+    "Latin America": 1119
+  },
+  "interest_counts": {
+    "fitness": 1579,
+    "technology": 1566,
+    "lifestyle": 1561,
+    "gaming": 1552,
+    "art": 1546,
+    "travel": 1543,
+    "fashion": 1536,
+    "health": 1529,
+    "sports": 1523,
+    "food": 1511,
+    "news": 1509,
+    "photography": 1492,
+    "finance": 1487
+  },
+  "top_10_cooccurring_pairs": [
+    {
+      "pair": "gaming + technology",
+      "count": 198,
+      "share_pct": 1.98,
+      "lift": 0.815
+    },
+    {
+      "pair": "sports + technology",
+      "count": 198,
+      "share_pct": 1.98,
+      "lift": 0.83
+    },
+    {
+      "pair": "fashion + lifestyle",
+      "count": 188,
+      "share_pct": 1.88,
+      "lift": 0.784
+    },
+    {
+      "pair": "fitness + lifestyle",
+      "count": 188,
+      "share_pct": 1.88,
+      "lift": 0.763
+    },
+    {
+      "pair": "health + news",
+      "count": 188,
+      "share_pct": 1.88,
+      "lift": 0.815
+    },
+    {
+      "pair": "health + technology",
+      "count": 187,
+      "share_pct": 1.87,
+      "lift": 0.781
+    },
+    {
+      "pair": "art + food",
+      "count": 186,
+      "share_pct": 1.86,
+      "lift": 0.796
+    },
+    {
+      "pair": "art + travel",
+      "count": 184,
+      "share_pct": 1.84,
+      "lift": 0.771
+    },
+    {
+      "pair": "fitness + gaming",
+      "count": 184,
+      "share_pct": 1.84,
+      "lift": 0.751
+    },
+    {
+      "pair": "lifestyle + technology",
+      "count": 183,
+      "share_pct": 1.83,
+      "lift": 0.749
+    }
+  ],
+  "bottom_5_cooccurring_pairs": [
+    {
+      "pair": "news + photography",
+      "count": 150,
+      "share_pct": 1.5,
+      "lift": 0.666
+    },
+    {
+      "pair": "news + technology",
+      "count": 150,
+      "share_pct": 1.5,
+      "lift": 0.635
+    },
+    {
+      "pair": "news + travel",
+      "count": 150,
+      "share_pct": 1.5,
+      "lift": 0.644
+    },
+    {
+      "pair": "art + fashion",
+      "count": 149,
+      "share_pct": 1.49,
+      "lift": 0.627
+    },
+    {
+      "pair": "food + technology",
+      "count": 137,
+      "share_pct": 1.37,
+      "lift": 0.579
+    }
+  ],
+  "age_group_interest_pct": {
+    "16-17": {
+      "Art": 15.3,
+      "Fashion": 16.31,
+      "Finance": 16.31,
+      "Fitness": 16.87,
+      "Food": 14.17,
+      "Gaming": 15.64,
+      "Health": 12.04,
+      "Lifestyle": 15.07,
+      "News": 13.72,
+      "Photography": 14.4,
+      "Sports": 14.96,
+      "Technology": 17.55,
+      "Travel": 16.65
+    },
+    "18-24": {
+      "Art": 15.18,
+      "Fashion": 15.12,
+      "Finance": 15.02,
+      "Fitness": 16.17,
+      "Food": 14.96,
+      "Gaming": 15.34,
+      "Health": 15.12,
+      "Lifestyle": 16.24,
+      "News": 15.63,
+      "Photography": 13.99,
+      "Sports": 16.24,
+      "Technology": 15.76,
+      "Travel": 15.5
+    },
+    "25-34": {
+      "Art": 15.3,
+      "Fashion": 15.4,
+      "Finance": 14.82,
+      "Fitness": 14.77,
+      "Food": 14.77,
+      "Gaming": 15.62,
+      "Health": 16.36,
+      "Lifestyle": 15.62,
+      "News": 14.96,
+      "Photography": 15.57,
+      "Sports": 14.82,
+      "Technology": 16.07,
+      "Travel": 14.43
+    },
+    "35-44": {
+      "Art": 16.76,
+      "Fashion": 15.04,
+      "Finance": 14.56,
+      "Fitness": 16.35,
+      "Food": 16.96,
+      "Gaming": 15.87,
+      "Health": 14.08,
+      "Lifestyle": 14.63,
+      "News": 15.45,
+      "Photography": 14.35,
+      "Sports": 15.25,
+      "Technology": 13.05,
+      "Travel": 16.69
+    },
+    "45-54": {
+      "Art": 15.67,
+      "Fashion": 16.93,
+      "Finance": 11.6,
+      "Fitness": 18.81,
+      "Food": 15.05,
+      "Gaming": 14.11,
+      "Health": 18.81,
+      "Lifestyle": 15.67,
+      "News": 15.67,
+      "Photography": 17.24,
+      "Sports": 12.23,
+      "Technology": 16.3,
+      "Travel": 17.87
+    },
+    "55-65": {
+      "Art": 12.05,
+      "Fashion": 12.05,
+      "Finance": 14.46,
+      "Fitness": 19.28,
+      "Food": 15.66,
+      "Gaming": 15.66,
+      "Health": 10.84,
+      "Lifestyle": 14.46,
+      "News": 7.23,
+      "Photography": 24.1,
+      "Sports": 12.05,
+      "Technology": 14.46,
+      "Travel": 18.07
+    }
+  },
+  "gender_interest_pct": {
+    "Female": {
+      "Art": 14.93,
+      "Fashion": 14.99,
+      "Finance": 14.61,
+      "Fitness": 16.21,
+      "Food": 15.8,
+      "Gaming": 16.0,
+      "Health": 15.16,
+      "Lifestyle": 15.48,
+      "News": 14.44,
+      "Photography": 15.31,
+      "Sports": 14.9,
+      "Technology": 15.6,
+      "Travel": 16.15
+    },
+    "Male": {
+      "Art": 16.08,
+      "Fashion": 15.35,
+      "Finance": 14.92,
+      "Fitness": 15.39,
+      "Food": 14.74,
+      "Gaming": 15.28,
+      "Health": 15.3,
+      "Lifestyle": 15.57,
+      "News": 15.44,
+      "Photography": 14.97,
+      "Sports": 15.37,
+      "Technology": 15.77,
+      "Travel": 15.07
+    },
+    "Other": {
+      "Art": 13.91,
+      "Fashion": 16.65,
+      "Finance": 15.48,
+      "Fitness": 16.55,
+      "Food": 14.79,
+      "Gaming": 15.18,
+      "Health": 15.67,
+      "Lifestyle": 16.26,
+      "News": 15.38,
+      "Photography": 13.32,
+      "Sports": 15.57,
+      "Technology": 15.28,
+      "Travel": 14.99
+    }
+  }
+}
